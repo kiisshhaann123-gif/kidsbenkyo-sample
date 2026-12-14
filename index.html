@@ -529,6 +529,18 @@ img.pimg:not(.ok){visibility:hidden}
 
 #pandaSlot{transition:left .9s ease-in-out,top .9s ease-in-out,width .9s ease-in-out,height .9s ease-in-out !important}
 .spot,.tapfinger{transition:left .55s,top .55s,width .55s,height .55s,opacity .4s !important}
+
+/* ---- live weather (sits behind the cards, over the background picture) ---- */
+#wxCanvas,#wxTint,#wxSun{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wxTint{transition:background .8s}
+#wxSun{opacity:0;transition:opacity 1s;background:radial-gradient(circle at 88% 6%,rgba(255,250,200,.85),rgba(255,230,120,.35) 18%,rgba(255,220,120,0) 45%)}
+#wxSun::after{content:"";position:absolute;right:-30%;top:-30%;width:90%;height:90%;background:repeating-conic-gradient(from 0deg,rgba(255,255,220,.22) 0 6deg,rgba(255,255,220,0) 6deg 18deg);border-radius:50%;animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+#wxSun.on{opacity:1}
+#wxTint.flash{animation:wxflash 7s infinite}
+@keyframes wxflash{0%,93%,97%,100%{filter:none}94%,96%{background:rgba(255,255,255,.45)}}
+.wxchip{font-size:14px !important;padding:4px 10px 2px !important;gap:4px !important;white-space:nowrap}
+.wxchip .em{animation:none !important}
+.wxchip .em::after{content:none !important}
 </style>
 </head>
 <body>
@@ -547,7 +559,7 @@ img.pimg:not(.ok){visibility:hidden}
 
 <div class="phone">
   <div class="app" id="app" data-theme="ja">
-    <div id="bg"><div class="bgl on" data-s="home"></div><div class="bgl" data-s="cats"></div><div class="bgl" data-s="lesson"></div><div class="bgl" data-s="loading"></div></div>
+    <div id="bg"><div class="bgl on" data-s="home"></div><div class="bgl" data-s="cats"></div><div class="bgl" data-s="lesson"></div><div class="bgl" data-s="loading"></div><div id="wxTint"></div><div id="wxSun"></div><canvas id="wxCanvas"></canvas></div>
     <div class="petals" id="petals"></div>
     <section class="screen" id="home"></section>
     <section class="screen off" id="cats"></section>
@@ -856,6 +868,7 @@ function renderHome(){const t=th();
    <button class="bbtn" onclick="cycleTheme()" title="Change language"><img class="globe" src="assets/ui/globe.png" alt="Language"></button>
    <button class="bbtn" onclick="pop();toast('⚙️ Settings live in the grown-ups area')"><img class="gear" src="assets/ui/gear.png" alt="Settings"></button>
    <div class="sp"></div>
+   <div class="chip wxchip" id="wxchip" title="Live weather">${wxChipHTML()}</div>
    <div class="chip"><span class="em">⭐</span><span class="starcount">${stars}</span></div>
   </div>
   <div class="hero">
@@ -1029,11 +1042,62 @@ function exercise(){if(exRunning)return;exRunning=true;pop();const kb=$('#kidbox
  nums.forEach((n,i)=>setTimeout(()=>{c.textContent=n;c.classList.add('show');speak(n,th().speak);tone(th().notes[i],.2,'triangle',.12);setTimeout(()=>c.classList.remove('show'),500)},i*900));
  setTimeout(()=>{kb.classList.remove('fast');praise();chime();addStar(3);exRunning=false},nums.length*900+200)}
 
+
+/* ================= LIVE WEATHER ================= */
+const WXCITY={ja:{name:'Tokyo',lat:35.68,lon:139.69},en:{name:'London',lat:51.51,lon:-0.13},ne:{name:'Kathmandu',lat:27.72,lon:85.32}};
+const WX={};let wxMode=null;
+function seasonOf(month,t){if(month==12||month<=2)return'winter';if(month<=5)return'spring';if(month<=8||(t==='ne'&&month==9))return'summer';return'autumn'}
+function wxDecide(t){const w=WX[t]||{};const month=w.month||((new Date()).getMonth()+1);const season=seasonOf(month,t);const c=w.code;
+ let fx,icon;
+ if(c!=null&&c>=95){fx='storm';icon='⛈️'}
+ else if(c!=null&&((c>=71&&c<=77)||c==85||c==86)){fx='snow-heavy';icon='❄️'}
+ else if(c!=null&&((c>=51&&c<=67)||(c>=80&&c<=82))){fx='rain';icon='🌧️'}
+ else if(t==='ne'&&month>=6&&month<=9){fx='rain-light';icon='🌦️'}
+ else if(season==='winter'){fx='snow';icon=c==null?'❄️':(c>=45&&c<=48?'🌫️':c>=2?'☁️':'❄️')}
+ else if(season==='spring'){fx='petals';icon=c!=null&&c>=2?'⛅':'🌸'}
+ else if(season==='summer'){fx='sun';icon=c!=null&&c>=2?'⛅':'☀️'}
+ else{fx='leaves';icon=c!=null&&c>=2?'⛅':'🍁'}
+ return {fx,icon,night:w.isDay===0,fog:c==45||c==48,temp:w.temp}}
+function wxChipHTML(){const d=wxDecide(theme),city=WXCITY[theme].name;return `<span class="em">${d.icon}</span>${city}${d.temp!=null?' '+Math.round(d.temp)+'°C':''}`}
+async function wxFetch(t){if(WX[t]&&Date.now()-WX[t].at<15*60e3)return;
+ try{const c=WXCITY[t];const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+  const j=await r.json();const cur=j.current;WX[t]={temp:cur.temperature_2m,code:cur.weather_code,isDay:cur.is_day,month:parseInt(cur.time.slice(5,7)),at:Date.now()}}
+ catch(e){WX[t]=WX[t]||{at:Date.now()}}
+ if(t===theme)wxApply()}
+function wxApply(){const d=wxDecide(theme);document.querySelectorAll('#wxchip').forEach(e=>e.innerHTML=wxChipHTML());
+ const tint=$('#wxTint');let bg='';
+ if(d.night)bg='linear-gradient(180deg,rgba(18,20,70,.38),rgba(30,20,60,.22))';
+ else if(d.fx.startsWith('snow'))bg='linear-gradient(180deg,rgba(220,235,255,.22),rgba(255,255,255,.08))';
+ else if(d.fx==='rain'||d.fx==='storm'||d.fx==='rain-light')bg='linear-gradient(180deg,rgba(60,80,110,.28),rgba(60,80,110,.12))';
+ if(d.fog)bg='linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.2))';
+ tint.style.background=bg;tint.classList.toggle('flash',d.fx==='storm');
+ $('#wxSun').classList.toggle('on',d.fx==='sun'&&!d.night);
+ wxStart(d.fx)}
+/* particles on one small canvas: few and slow so they don't distract */
+let wxParts=[],wxRAF=null,wxLast=0;
+function wxStart(fx){if(fx===wxMode&&wxParts.length)return;wxMode=fx;const cv=$('#wxCanvas');const W=cv.width=cv.clientWidth*1.5,H=cv.height=cv.clientHeight*1.5;
+ const N={snow:34,'snow-heavy':70,rain:70,'rain-light':34,storm:90,petals:12,leaves:12,sun:0}[fx]||0;
+ wxParts=Array.from({length:N},()=>wxNew(fx,W,H,true));if(!wxRAF)wxRAF=requestAnimationFrame(wxLoop)}
+function wxNew(fx,W,H,init){const p={x:Math.random()*W,y:init?Math.random()*H:-20,r:0,vx:0,vy:0,a:Math.random()*6.28,s:Math.random()};
+ if(fx.startsWith('snow')){p.r=3.2+p.s*4.2;p.vy=18+p.s*22;p.vx=-6+Math.random()*12}
+ else if(fx==='rain'||fx==='storm'||fx==='rain-light'){p.r=14+p.s*12;p.vy=420+p.s*220;p.vx=-60}
+ else{p.r=7+p.s*5;p.vy=22+p.s*18;p.vx=12+Math.random()*16;p.c=fx==='petals'?(theme==='ne'?'#e23b4a':'#ffb7cf'):['#e8552b','#f39c26','#c0392b','#f5b041'][Math.floor(Math.random()*4)]}
+ return p}
+function wxLoop(ts){wxRAF=requestAnimationFrame(wxLoop);if(document.hidden)return;const dt=Math.min(.05,(ts-wxLast)/1000||0);wxLast=ts;
+ const cv=$('#wxCanvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);const fx=wxMode;if(!wxParts.length)return;
+ for(const p of wxParts){p.a+=dt*(1+p.s);p.x+=(p.vx+Math.sin(p.a)*(fx.startsWith('snow')?10:fx==='petals'||fx==='leaves'?24:0))*dt;p.y+=p.vy*dt;
+  if(p.y>H+20||p.x<-30||p.x>W+30){Object.assign(p,wxNew(fx,W,H,false))}
+  if(fx.startsWith('snow')){g.globalAlpha=.7+p.s*.3;g.shadowColor='rgba(40,70,120,.55)';g.shadowBlur=4;g.fillStyle='#fff';g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();g.shadowBlur=0}
+  else if(fx==='rain'||fx==='storm'||fx==='rain-light'){g.globalAlpha=.55;g.strokeStyle='#eef6ff';g.lineWidth=2.2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+p.vx*.03,p.y+p.r);g.stroke()}
+  else{g.globalAlpha=.85;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.beginPath();
+   if(fx==='petals')g.ellipse(0,0,p.r,p.r*.55,0,0,6.283);else{g.moveTo(0,-p.r);g.quadraticCurveTo(p.r,0,0,p.r);g.quadraticCurveTo(-p.r,0,0,-p.r)}
+   g.fill();g.restore()}}
+ g.globalAlpha=1}
 /* ================= THEME ================= */
 function setTheme(t,anim=true){if(t===theme&&anim)return;
  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  const c=$('#curtain');
- const apply=()=>{theme=t;app.dataset.theme=t;renderAll()};
+ const apply=()=>{theme=t;app.dataset.theme=t;renderAll();wxMode=null;wxApply();wxFetch(t)};
  if(!anim){apply();return}
  c.textContent=T[t].learnFlag;c.style.background=getComputedStyle(app).getPropertyValue('--c1');c.classList.add('show');whoosh();
  setTimeout(()=>{apply();c.style.background=getComputedStyle(app).getPropertyValue('--c1');setTimeout(()=>{c.classList.remove('show');chime()},250)},450)}
@@ -1169,6 +1233,7 @@ function drawFlags(t){document.querySelectorAll('.iflagc').forEach(cv=>{const im
  g.globalCompositeOperation='source-over'})}
 (function flagLoop(ts){drawFlags(ts/1000);requestAnimationFrame(flagLoop)})(0);
 setTheme('ja',false);
+setInterval(()=>wxFetch(theme),15*60e3);
 function fitPhone(){const ph=document.querySelector('.phone');if(innerWidth<=760){ph.style.transform='';ph.style.margin='';return}
  const k=Math.min(1,(innerHeight-24)/844);ph.style.transform=`scale(${k})`;ph.style.margin=`${-(844*(1-k))/2}px 0`}
 addEventListener('resize',fitPhone);fitPhone();
