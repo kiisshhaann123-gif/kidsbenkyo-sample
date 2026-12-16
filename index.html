@@ -549,6 +549,85 @@ img.pimg:not(.ok){visibility:hidden}
 .say>.snowcap,.say2>.snowcap{top:-5px;height:8px;left:16%;right:16%}
 @keyframes capIn{from{opacity:0;transform:translateY(-4px)}to{opacity:.96;transform:none}}
 .explore,.wordbox{position:relative}
+
+/* ---------- setup + settings sheets ---------- */
+.sheetwrap{position:absolute;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(30,28,50,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheetwrap.on{display:flex}
+.sheet{width:100%;background:#fbfaf7;border-radius:28px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3);color:#2a2638;text-align:center}
+.sheet h2{font-size:24px;line-height:1.1;margin:4px 0 6px}
+.sheet p{font-size:14px;line-height:1.35;color:#5d5870;margin-bottom:14px;font-weight:600}
+.sh-hi{font-size:38px}
+.sh-lbl{text-align:left;font-weight:800;font-size:13px;color:#7a748c;margin:12px 4px 6px}
+.modes{display:grid;gap:10px}
+.mcard{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:12px 14px;border-radius:18px;background:#fff;border:2.5px solid #e6e2ee;transition:border-color .2s,background .2s}
+.mcard .mi{grid-row:1/3;font-size:32px;align-self:center}
+.mcard b{font-size:18px;line-height:1.1}
+.mcard small{font-size:13px;line-height:1.3;color:#6b6680;font-weight:600}
+.mcard.on{border-color:#7d8fe0;background:#f1f3ff}
+.sh-go{margin-top:16px;width:100%;padding:12px 0 9px;border-radius:18px;background:#7d8fe0;color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 #5d6fc0}
+.sh-sound{width:100%;padding:10px 12px 8px;border-radius:16px;background:#fff;border:2.5px solid #e6e2ee;font-weight:800;font-size:15px;color:#2a2638;text-align:left}
+.praise.soft{font-size:26px;color:#3f6b55;background:rgba(255,255,255,.92);width:max-content;margin:auto;left:0;right:0;padding:6px 18px 3px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:none;top:42%}
+
+/* ================= CALM MODE ================= */
+.app[data-mode=calm] *,.app[data-mode=calm] *::before,.app[data-mode=calm] *::after{animation:none !important}
+.app[data-mode=calm] .screen{transition:opacity .4s ease !important}
+.app[data-mode=calm] .screen.off{transform:none !important}
+/* softened backgrounds */
+.app[data-mode=calm] .bgl{filter:saturate(.55) brightness(1.06) blur(2.5px)}
+.app[data-mode=calm] #bg::after{content:"";position:absolute;inset:0;background:rgba(250,248,244,.42);pointer-events:none}
+.app[data-mode=calm] .hero img.photo{filter:saturate(.62) brightness(1.04)}
+.app[data-mode=calm] #wxSun{display:none}
+.app[data-mode=calm] #wxTint.flash{filter:none}
+/* calmer cards */
+.app[data-mode=calm] .glass{background:rgba(255,255,255,.88)}
+.app[data-mode=calm] .hero,.app[data-mode=calm] .block,.app[data-mode=calm] .wcard{box-shadow:0 4px 0 rgba(0,0,0,.06),0 8px 16px rgba(0,0,0,.08)}
+.app[data-mode=calm] .block{transform:none}
+/* soft, flat buttons */
+.app[data-mode=calm] .jelly{box-shadow:0 4px 0 var(--b3),0 8px 14px rgba(0,0,0,.12)}
+.app[data-mode=calm] .jelly::before,.app[data-mode=calm] .jelly .shine,.app[data-mode=calm] .ring,.app[data-mode=calm] .spark,.app[data-mode=calm] .pointer{display:none}
+.app[data-mode=calm] .j-red{--b1:#e7a0ab;--b2:#df8f9c;--b3:#c27583}
+.app[data-mode=calm] .j-green{--b1:#93cfa9;--b2:#83c39b;--b3:#68a681}
+.app[data-mode=calm] .j-purple{--b1:#b3a8dd;--b2:#a497d3;--b3:#857ab6}
+.app[data-mode=calm] .j-gold{--b1:#f0d898;--b2:#ead08a;--b3:#cdb06a;color:#5a4a20}
+.app[data-mode=calm] .j-orange{--b1:#f1c193;--b2:#ebb582;--b3:#cc9765}
+.app[data-mode=calm] .j-blue{--b1:#9fb2e6;--b2:#90a5df;--b3:#7187c3}
+/* clean, easy-to-read text instead of thick popping outlines */
+.app[data-mode=calm] .pop{-webkit-text-stroke:0 !important;color:#2e2a44;text-shadow:0 0 8px rgba(255,255,255,.95),0 0 2px #fff}
+.app[data-mode=calm] .jelly .pop,.app[data-mode=calm] .chead .pop{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.app[data-mode=calm] .logo b{color:#d5728a}.app[data-mode=calm] .logo b.blue{color:#6576c4}
+.app[data-mode=calm] .tag{color:#7a5568 !important}
+/* header bars softer */
+.app[data-mode=calm][data-theme=ja] .chead{background:linear-gradient(180deg,rgba(226,150,172,.94),rgba(205,128,152,.95))}
+.app[data-mode=calm][data-theme=en] .chead{background:linear-gradient(180deg,rgba(132,156,214,.94),rgba(110,134,194,.95))}
+.app[data-mode=calm][data-theme=ne] .chead{background:linear-gradient(180deg,rgba(214,134,148,.94),rgba(188,110,126,.95))}
+/* panda tour: gentle */
+.app[data-mode=calm] .spot::after{box-shadow:0 0 10px 2px rgba(255,220,120,.5);border-color:#f3d98a}
+.app[data-mode=calm] .spot{box-shadow:0 0 0 9999px rgba(30,25,45,.38)}
+.app[data-mode=calm] #pandaSlot{transition:left 1.6s ease-in-out,top 1.6s ease-in-out,width 1.6s ease-in-out,height 1.6s ease-in-out !important}
+.app[data-mode=calm] .tapfinger{display:none}
+/* exercise: still until tapped, then a slow gentle version */
+.app[data-mode=calm] .kidbox.fast .all{animation:jump 2.2s ease-in-out infinite !important}
+.app[data-mode=calm] .kidbox.fast .armL{animation:armL 2.2s ease-in-out infinite !important}
+.app[data-mode=calm] .kidbox.fast .armR{animation:armR 2.2s ease-in-out infinite !important}
+.app[data-mode=calm] .kidbox.fast .legL{animation:legL 2.2s ease-in-out infinite !important}
+.app[data-mode=calm] .kidbox.fast .legR{animation:legR 2.2s ease-in-out infinite !important}
+
+.app[data-mode=calm] .lane .train{left:50% !important;transform:translateX(-50%) !important}
+.app[data-mode=calm] .lane .speed{display:none}
+
+/* ---------- click / hover state: buttons grow a little ---------- */
+.jelly,.rbtn,.bbtn,.block,.bigblock,.token,.tab,.viewtog button,.arrowbtn,.parrow,.nav,.say,.say2,.mcard,.sh-go,.sh-sound,.showall,.grown,.explay,.tbubble button,.tbtn,.hpanda,.pandaHome{transition:scale .2s cubic-bezier(.34,1.56,.64,1),transform .15s,box-shadow .15s,opacity .25s,background .2s,border-color .2s}
+@media (hover:hover){.jelly:hover,.rbtn:hover,.bbtn:hover,.block:hover,.bigblock:hover,.token:hover,.tab:hover,.viewtog button:hover,.arrowbtn:hover,.parrow:hover,.nav:hover,.say:hover,.say2:hover,.mcard:hover,.sh-go:hover,.sh-sound:hover,.showall:hover,.grown:hover,.explay:hover,.tbubble button:hover,.tbtn:hover,.hpanda:hover,.pandaHome:hover{scale:1.04}}
+.jelly:active,.rbtn:active,.bbtn:active,.block:active,.bigblock:active,.token:active,.tab:active,.viewtog button:active,.arrowbtn:active,.parrow:active,.nav:active,.say:active,.say2:active,.mcard:active,.sh-go:active,.sh-sound:active,.showall:active,.grown:active,.explay:active,.tbubble button:active,.tbtn:active,.hpanda:active,.pandaHome:active,.jelly.tapped,.rbtn.tapped,.bbtn.tapped,.block.tapped,.bigblock.tapped,.token.tapped,.tab.tapped,.viewtog button.tapped,.arrowbtn.tapped,.parrow.tapped,.nav.tapped,.say.tapped,.say2.tapped,.mcard.tapped,.sh-go.tapped,.sh-sound.tapped,.showall.tapped,.grown.tapped,.explay.tapped,.tbubble button.tapped,.tbtn.tapped,.hpanda.tapped,.pandaHome.tapped{scale:1.08}
+.jelly:active{box-shadow:0 10px 0 var(--b3),0 20px 24px rgba(0,0,0,.28),inset 0 -8px 0 rgba(0,0,0,.12)}
+.block:active{transform:rotate(var(--r,0deg));box-shadow:0 9px 0 var(--edge),0 18px 20px rgba(0,0,0,.2)}
+.rbtn:active,.bbtn:active{transform:none}
+.bigblock:active{transform:none}
+.arrowbtn:active{transform:none}
+/* calm mode: smaller, softer grow with no bounce */
+.app[data-mode=calm] .jelly,.app[data-mode=calm] .rbtn,.app[data-mode=calm] .bbtn,.app[data-mode=calm] .block,.app[data-mode=calm] .bigblock,.app[data-mode=calm] .token,.app[data-mode=calm] .tab,.app[data-mode=calm] .viewtog button,.app[data-mode=calm] .arrowbtn,.app[data-mode=calm] .parrow,.app[data-mode=calm] .nav,.app[data-mode=calm] .say,.app[data-mode=calm] .say2,.app[data-mode=calm] .mcard,.app[data-mode=calm] .sh-go,.app[data-mode=calm] .sh-sound,.app[data-mode=calm] .showall,.app[data-mode=calm] .grown,.app[data-mode=calm] .explay,.app[data-mode=calm] .tbubble button,.app[data-mode=calm] .tbtn,.app[data-mode=calm] .hpanda,.app[data-mode=calm] .pandaHome{transition:scale .25s ease,transform .15s,box-shadow .15s,opacity .25s,background .2s,border-color .2s}
+@media (hover:hover){.app[data-mode=calm] .jelly:hover,.app[data-mode=calm] .rbtn:hover,.app[data-mode=calm] .bbtn:hover,.app[data-mode=calm] .block:hover,.app[data-mode=calm] .bigblock:hover,.app[data-mode=calm] .token:hover,.app[data-mode=calm] .tab:hover,.app[data-mode=calm] .viewtog button:hover,.app[data-mode=calm] .arrowbtn:hover,.app[data-mode=calm] .parrow:hover,.app[data-mode=calm] .nav:hover,.app[data-mode=calm] .say:hover,.app[data-mode=calm] .say2:hover,.app[data-mode=calm] .mcard:hover,.app[data-mode=calm] .sh-go:hover,.app[data-mode=calm] .sh-sound:hover,.app[data-mode=calm] .showall:hover,.app[data-mode=calm] .grown:hover,.app[data-mode=calm] .explay:hover,.app[data-mode=calm] .tbubble button:hover,.app[data-mode=calm] .tbtn:hover,.app[data-mode=calm] .hpanda:hover,.app[data-mode=calm] .pandaHome:hover{scale:1.02}}
+.app[data-mode=calm] .jelly:active,.app[data-mode=calm] .rbtn:active,.app[data-mode=calm] .bbtn:active,.app[data-mode=calm] .block:active,.app[data-mode=calm] .bigblock:active,.app[data-mode=calm] .token:active,.app[data-mode=calm] .tab:active,.app[data-mode=calm] .viewtog button:active,.app[data-mode=calm] .arrowbtn:active,.app[data-mode=calm] .parrow:active,.app[data-mode=calm] .nav:active,.app[data-mode=calm] .say:active,.app[data-mode=calm] .say2:active,.app[data-mode=calm] .mcard:active,.app[data-mode=calm] .sh-go:active,.app[data-mode=calm] .sh-sound:active,.app[data-mode=calm] .showall:active,.app[data-mode=calm] .grown:active,.app[data-mode=calm] .explay:active,.app[data-mode=calm] .tbubble button:active,.app[data-mode=calm] .tbtn:active,.app[data-mode=calm] .hpanda:active,.app[data-mode=calm] .pandaHome:active,.app[data-mode=calm] .jelly.tapped,.app[data-mode=calm] .rbtn.tapped,.app[data-mode=calm] .bbtn.tapped,.app[data-mode=calm] .block.tapped,.app[data-mode=calm] .bigblock.tapped,.app[data-mode=calm] .token.tapped,.app[data-mode=calm] .tab.tapped,.app[data-mode=calm] .viewtog button.tapped,.app[data-mode=calm] .arrowbtn.tapped,.app[data-mode=calm] .parrow.tapped,.app[data-mode=calm] .nav.tapped,.app[data-mode=calm] .say.tapped,.app[data-mode=calm] .say2.tapped,.app[data-mode=calm] .mcard.tapped,.app[data-mode=calm] .sh-go.tapped,.app[data-mode=calm] .sh-sound.tapped,.app[data-mode=calm] .showall.tapped,.app[data-mode=calm] .grown.tapped,.app[data-mode=calm] .explay.tapped,.app[data-mode=calm] .tbubble button.tapped,.app[data-mode=calm] .tbtn.tapped,.app[data-mode=calm] .hpanda.tapped,.app[data-mode=calm] .pandaHome.tapped{scale:1.04}
 </style>
 </head>
 <body>
@@ -575,6 +654,15 @@ img.pimg:not(.ok){visibility:hidden}
     <section class="screen off" id="loading"></section>
     <div id="tour"><div class="spot" id="spot"></div><div class="tapfinger" id="tapf">👆</div><div id="pandaSlot"></div>
       <div class="tbubble" id="tbub"><div class="tx" id="ttx"></div><div class="tb"><div class="dotsx" id="tdots"></div><button class="skip" onclick="endTour()">Skip</button><button class="next" onclick="nextStep()">Next ▶</button></div></div></div>
+    <div id="modeSetup" class="sheetwrap"><div class="sheet">
+      <div class="sh-hi">👋</div><h2>Welcome, grown-ups!</h2><p>Pick how the app should look and move. You can change this anytime in ⚙️ Settings.</p>
+      <div class="modes" id="setupModes"></div>
+      <button class="sh-go" onclick="finishSetup()">Start ▶</button></div></div>
+    <div id="settings" class="sheetwrap"><div class="sheet">
+      <h2>⚙️ Settings</h2><div class="sh-lbl">Display style</div>
+      <div class="modes" id="setModes"></div>
+      <div class="sh-lbl">Sound</div><button class="sh-sound" id="shSound" onclick="toggleSound()"></button>
+      <button class="sh-go" onclick="closeSettings()">Done</button></div></div>
     <div class="toast" id="toast"></div>
     <div class="curtain" id="curtain"></div>
   </div>
@@ -830,6 +918,9 @@ function cuteArrow(dir='l'){const id='ca'+(ARW++);return `<svg class="cutearrow 
  <path class="ca-spark s2" d="M24 76 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#fff6b0"/>
  <path class="ca-spark s3" d="M86 14 l1.3 3 3 1.3 -3 1.3 -1.3 3 -1.3 -3 -3 -1.3 3 -1.3z" fill="#fff"/>
 </svg>`}
+/* ================= DISPLAY MODE (Playful / Calm) ================= */
+let MODE=null;try{MODE=localStorage.getItem('kbMode')}catch(e){}
+const calm=()=>MODE==='calm';
 /* ================= STATE ================= */
 let theme='ja', stars=50, muted=false, cur={topic:null,i:0,auto:false}, autoTimer=null;
 const $=s=>document.querySelector(s), app=$('#app');
@@ -838,7 +929,7 @@ const th=()=>T[theme];
 /* ================= SOUND ================= */
 let AC;
 function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
-function tone(f,d=.12,type='sine',v=.15,f2){if(muted)return;const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);
+function tone(f,d=.12,type='sine',v=.15,f2){if(muted)return;if(calm())v*=.45;const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);
   if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);
   o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}
 const pop=()=>tone(420,.1,'sine',.18,1100);
@@ -856,10 +947,10 @@ function block(t,i,extra=''){return `<div class="block" style="--r:${tilt(i)}" o
   <div class="tt">${t.en}</div><div class="st">${t.sub[theme]}</div><div class="stars">${starsTxt(t.stars)}</div></div>`}
 function sparks(n=5){let s='';for(let i=0;i<n;i++)s+=`<span class="spark" style="left:${8+Math.random()*84}%;top:${-10+Math.random()*100}%;animation-delay:${Math.random()*1.6}s">✨</span>`;return s}
 function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
-function burst(x,y){const icons=[th().dot,'✨','⭐'];for(let i=0;i<14;i++){const e=document.createElement('div');e.className='burst';e.textContent=icons[i%3];
+function burst(x,y){if(calm())return;const icons=[th().dot,'✨','⭐'];for(let i=0;i<14;i++){const e=document.createElement('div');e.className='burst';e.textContent=icons[i%3];
   const a=Math.random()*Math.PI*2,r=80+Math.random()*90;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');
   app.appendChild(e);setTimeout(()=>e.remove(),950)}}
-function praise(){const p=document.createElement('div');p.className='praise pop gold';p.textContent=th().praise[Math.floor(Math.random()*3)];app.appendChild(p);setTimeout(()=>p.remove(),1150)}
+function praise(){if(calm()){const p=document.createElement('div');p.className='praise soft';p.textContent='✓ '+th().praise[0];app.appendChild(p);setTimeout(()=>p.remove(),1400);return}const p=document.createElement('div');p.className='praise pop gold';p.textContent=th().praise[Math.floor(Math.random()*3)];app.appendChild(p);setTimeout(()=>p.remove(),1150)}
 function addStar(n=1){stars+=n;document.querySelectorAll('.starcount').forEach(e=>e.textContent=stars)}
 function petals(){const box=$('#petals');box.innerHTML='';return;const cs=th().petalColors;for(let i=0;i<16;i++){const p=document.createElement('div');p.className='petal';
   p.style.left=Math.random()*100+'%';p.style.animationDuration=7+Math.random()*7+'s';p.style.animationDelay=-Math.random()*14+'s';
@@ -874,7 +965,7 @@ function renderHome(){const t=th();
  $('#home').innerHTML=`
   <div class="top">
    <button class="bbtn" onclick="cycleTheme()" title="Change language"><img class="globe" src="assets/ui/globe.png" alt="Language"></button>
-   <button class="bbtn" onclick="pop();toast('⚙️ Settings live in the grown-ups area')"><img class="gear" src="assets/ui/gear.png" alt="Settings"></button>
+   <button class="bbtn" onclick="pop();openSettings()"><img class="gear" src="assets/ui/gear.png" alt="Settings"></button>
    <div class="sp"></div>
    <div class="chip wxchip" id="wxchip" title="Live weather">${wxChipHTML()}</div>
    <div class="chip"><span class="em">⭐</span><span class="starcount">${stars}</span></div>
@@ -1022,10 +1113,10 @@ function renderAll(){renderHome();renderCats();if(cur.topic)renderLesson();rende
 /* ================= NAVIGATION ================= */
 let current='home';
 function setBg(id){document.querySelectorAll('.bgl').forEach(b=>b.classList.toggle('on',b.dataset.s===id));if(id!=='home')document.querySelector('.bgl[data-s=home]').style.transform=''}
-function parallax(){const y=Math.min(this.scrollTop*.15,160);document.querySelector('.bgl[data-s=home]').style.transform=`translateY(${-y}px)`}
+function parallax(){if(calm())return;const y=Math.min(this.scrollTop*.15,160);document.querySelector('.bgl[data-s=home]').style.transform=`translateY(${-y}px)`}
 const PSLOT={home:'pandaHome',cats:'pandaCats',lesson:'pandaLesson'};
 const CAPSEL='.hero,.journey,.bigplay,.midbtn,.excard,.explore,.block,.token,.say,.say2,.chead,.wcard,.wordbox,.listen,.lic,.grown';
-function applySnowCaps(){const on=typeof wxDecide==='function'&&wxDecide(theme).fx.startsWith('snow');
+function applySnowCaps(){const on=!calm()&&typeof wxDecide==='function'&&wxDecide(theme).fx.startsWith('snow');
  document.querySelectorAll(CAPSEL).forEach(el=>{let c=el.querySelector(':scope>.snowcap');if(on&&!c){c=document.createElement('span');c.className='snowcap';el.appendChild(c)}else if(!on&&c)c.remove()})}
 function mountPanda(){applySnowCaps();if(!window.Guide||!Guide.ready||touring)return;const el=document.getElementById(PSLOT[current]);if(el)Guide.mount(el)}
 function go(id){whoosh();document.querySelectorAll('.screen').forEach(s=>{s.classList.add('off');s.classList.toggle('left',s.id===current)});
@@ -1050,8 +1141,8 @@ function stopAuto(){clearInterval(autoTimer);autoTimer=null;cur.auto=false}
 function mascotHi(e){chime();speak(th().helloSay,th().speak);burst(...rel(e))}
 let exRunning=false;
 function exercise(){if(exRunning)return;exRunning=true;pop();const kb=$('#kidbox'),c=$('#count'),nums=th().count;kb.classList.add('fast');
- nums.forEach((n,i)=>setTimeout(()=>{c.textContent=n;c.classList.add('show');speak(n,th().speak);tone(th().notes[i],.2,'triangle',.12);setTimeout(()=>c.classList.remove('show'),500)},i*900));
- setTimeout(()=>{kb.classList.remove('fast');praise();chime();addStar(3);exRunning=false},nums.length*900+200)}
+ nums.forEach((n,i)=>setTimeout(()=>{c.textContent=n;c.classList.add('show');speak(n,th().speak);tone(th().notes[i],.2,'triangle',.12);setTimeout(()=>c.classList.remove('show'),500)},i*(calm()?1800:900)));
+ setTimeout(()=>{kb.classList.remove('fast');praise();chime();addStar(3);exRunning=false},nums.length*(calm()?1800:900)+200)}
 
 
 /* ================= LIVE WEATHER ================= */
@@ -1086,7 +1177,7 @@ function wxApply(){const d=wxDecide(theme);document.querySelectorAll('#wxchip').
  wxStart(d.fx)}
 /* particles on one small canvas: few and slow so they don't distract */
 let wxParts=[],wxRAF=null,wxLast=0;
-function wxStart(fx){if(fx===wxMode&&wxParts.length)return;wxMode=fx;const cv=$('#wxCanvas');const W=cv.width=cv.clientWidth*1.5,H=cv.height=cv.clientHeight*1.5;
+function wxStart(fx){if(calm()){wxParts=[];wxMode='calm';const cv=$('#wxCanvas');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);return}if(fx===wxMode&&wxParts.length)return;wxMode=fx;const cv=$('#wxCanvas');const W=cv.width=cv.clientWidth*1.5,H=cv.height=cv.clientHeight*1.5;
  const N={snow:34,'snow-heavy':70,rain:70,'rain-light':34,storm:90,petals:12,leaves:12,sun:0}[fx]||0;
  wxParts=Array.from({length:N},()=>wxNew(fx,W,H,true));if(!wxRAF)wxRAF=requestAnimationFrame(wxLoop)}
 function wxNew(fx,W,H,init){const p={x:Math.random()*W,y:init?Math.random()*H:-20,r:0,vx:0,vy:0,a:Math.random()*6.28,s:Math.random()};
@@ -1104,12 +1195,25 @@ function wxLoop(ts){wxRAF=requestAnimationFrame(wxLoop);if(document.hidden)retur
    if(fx==='petals')g.ellipse(0,0,p.r,p.r*.55,0,0,6.283);else{g.moveTo(0,-p.r);g.quadraticCurveTo(p.r,0,0,p.r);g.quadraticCurveTo(-p.r,0,0,-p.r)}
    g.fill();g.restore()}}
  g.globalAlpha=1}
+
+/* ===== mode setup + settings ===== */
+const MODES=[['playful','🌈','Playful','Bright colours and lots of fun animation.'],['calm','🌙','Calm','Soft colours, gentle and slow. Easier on the eyes and kind to kids sensitive to motion.']];
+let pickMode=null;
+function modeCards(box,cur){$(box).innerHTML=MODES.map(m=>`<button class="mcard ${m[0]===cur?'on':''}" onclick="choose('${box}','${m[0]}')"><span class="mi">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join('')}
+function choose(box,m){pickMode=m;modeCards(box,m);if(box==='#setModes')setMode(m)}
+function setMode(m){MODE=m;try{localStorage.setItem('kbMode',m)}catch(e){}app.dataset.mode=m;if(window.Guide&&Guide.ready)Guide.setCalm(m==='calm');
+ renderAll();wxMode=null;wxApply();setBg(current);mountPanda()}
+function showSetup(){let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}pickMode=rm?'calm':'playful';modeCards('#setupModes',pickMode);$('#modeSetup').classList.add('on')}
+function finishSetup(){pop();setMode(pickMode||'playful');$('#modeSetup').classList.remove('on');maybeAutoTour()}
+function openSettings(){modeCards('#setModes',MODE);$('#shSound').textContent=muted?'🔇 Off — tap to turn on':'🔊 On — tap to turn off';$('#settings').classList.add('on')}
+function closeSettings(){pop();$('#settings').classList.remove('on')}
+function toggleSound(){muted=!muted;$('#mute').textContent=muted?'🔇 Sound off':'🔊 Sound on';$('#shSound').textContent=muted?'🔇 Off — tap to turn on':'🔊 On — tap to turn off';pop()}
 /* ================= THEME ================= */
 function setTheme(t,anim=true){if(t===theme&&anim)return;
  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  const c=$('#curtain');
  const apply=()=>{theme=t;app.dataset.theme=t;renderAll();wxMode=null;wxApply();wxFetch(t)};
- if(!anim){apply();return}
+ if(!anim||calm()){apply();if(anim)chime();return}
  c.textContent=T[t].learnFlag;c.style.background=getComputedStyle(app).getPropertyValue('--c1');c.classList.add('show');whoosh();
  setTimeout(()=>{apply();c.style.background=getComputedStyle(app).getPropertyValue('--c1');setTimeout(()=>{c.classList.remove('show');chime()},250)},450)}
 function cycleTheme(){pop();const k=Object.keys(T);setTheme(k[(k.indexOf(theme)+1)%k.length])}
@@ -1181,7 +1285,7 @@ async function startTour(id){if(walkingBack)return;if(touring||!window.Guide||!G
   const p={left:2,top:rowTop+4};const prev={left:parseFloat(slot.style.left),top:parseFloat(slot.style.top)};
   const moving=Math.hypot(p.left-prev.left,p.top-prev.top)>8;
   bub.style.opacity=0;
-  if(moving){Guide.face(p.left<prev.left?-1:1);Guide.play('walk');slot.style.left=p.left+'px';slot.style.top=p.top+'px';slot.style.width='118px';slot.style.height='118px';await new Promise(r=>setTimeout(r,900))}
+  if(moving){Guide.face(p.left<prev.left?-1:1);Guide.play('walk');slot.style.left=p.left+'px';slot.style.top=p.top+'px';slot.style.width='118px';slot.style.height='118px';await new Promise(r=>setTimeout(r,calm()?1650:900))}
   if(!touring)break;Guide.face(0);Guide.play(anim||'idle');
   bub.className='tbubble '+(above?'down':'up');bub.style.left='112px';bub.style.width=(W-124)+'px';
   bub.style.top=(above?rowTop:rowTop)+'px';
@@ -1208,7 +1312,7 @@ function endTour(done){if(!touring)return;touring=false;const s=skippers;skipper
   const r=appRect(home),prevL=parseFloat(slot.style.left)||0;
   Guide.face(r.left<prevL?-1:1);Guide.play('walk');
   slot.style.left=r.left+'px';slot.style.top=r.top+'px';slot.style.width=r.width+'px';slot.style.height=r.height+'px';
-  setTimeout(finish,950)},500)}
+  setTimeout(finish,calm()?1700:950)},500)}
 $('#tour').addEventListener('click',e=>{if(e.target.closest('.tbubble'))return;const sp=$('#spot').getBoundingClientRect();
  if(e.clientX>sp.left&&e.clientX<sp.right&&e.clientY>sp.top&&e.clientY<sp.bottom){const r=$('#spot');endTour();
   const el=document.elementsFromPoint(e.clientX,e.clientY).find(n=>!n.closest('#tour')&&n.closest('button,.block,.word,.journey'));if(el)el.closest('button,.block,.word,.journey').click()}});
@@ -1219,9 +1323,10 @@ function bubSet(){const k=bubI%4,lang=k<2?HOMELANG[theme]:theme,b=BUB[lang],txt=
  bs.forEach(e=>e.style.opacity=0);gs.forEach(e=>e.style.opacity=0);
  setTimeout(()=>{bs.forEach(e=>{e.textContent=txt;e.style.opacity=1});gs.forEach(e=>{e.textContent=b.guide;e.style.opacity=1});
   if(window.Guide&&Guide.ready&&!touring){Guide.talk(true);setTimeout(()=>Guide.talk(false),900)}},250)}
-setInterval(()=>{bubI++;bubSet()},3000);
+let bubTick=0;setInterval(()=>{bubTick++;if(calm()&&bubTick%2)return;bubI++;bubSet()},3000);
 window.addEventListener('guideready',()=>{setPandaImgs();mountPanda();
- let seen=false;try{seen=localStorage.getItem('kbGuided')}catch(e){}if(!seen)setTimeout(()=>{if(current==='home')startTour('home')},1500)});
+ maybeAutoTour()});
+function maybeAutoTour(){if(!MODE||calm())return;let seen=false;try{seen=localStorage.getItem('kbGuided')}catch(e){}if(!seen)setTimeout(()=>{if(current==='home'&&!touring)startTour('home')},1500)}
 
 /* ===== explore carousel + canvas flags ===== */
 let exI=0,exTimer=null;
@@ -1231,19 +1336,25 @@ function exRender(dir=1){const st=$('#exstage');if(!st)return;const n=TOPICS.len
   <button class="jelly j-blue explay" onclick="event.stopPropagation();openTopic('${tp.id}')"><span class="ring"></span><span class="shine"></span><span class="playtri"></span></button></div>`;
  $('#excount').textContent=`${(exI%n+n)%n+1} / 41`;$('#exdots').innerHTML=TOPICS.map((_,i)=>`<i class="${i===(exI%n+n)%n?'on':''}"></i>`).join('')}
 function exStep(d){exI+=d;exRender(d)}
-setInterval(()=>{if(current==='home'&&!touring&&!document.hidden)exStep(1)},3800);
+setInterval(()=>{if(current==='home'&&!touring&&!document.hidden&&!calm())exStep(1)},3800);
 (function(){let x0=null;document.addEventListener('pointerdown',e=>{if(e.target.closest('#exstage'))x0=e.clientX});
  document.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){exStep(dx<0?1:-1);pop()}})})();
 const FIMG={};function flagImg(c){if(!FIMG[c]){const im=new Image();im.src=IFLAG[c];FIMG[c]=im}return FIMG[c]}
 function drawFlags(t){document.querySelectorAll('.iflagc').forEach(cv=>{const im=flagImg(cv.dataset.flag);if(!im.complete||!im.naturalWidth)return;
  const g=cv.getContext('2d'),W=cv.width,H=cv.height,M=12,dh=H-2*M,dw=Math.round(dh*im.naturalWidth/im.naturalHeight),ox=Math.round((W-dw)/2),sw=im.naturalWidth/dw,ph=[];
  g.clearRect(0,0,W,H);
- for(let x=0;x<dw;x++){const f=x/dw,a=f<.16?0:Math.pow((f-.16)/.84,1.15)*9,p=t*3.4-f*7.5;ph.push([a,p]);g.drawImage(im,x*sw,0,sw,im.naturalHeight,ox+x,M+a*Math.sin(p),1,dh)}
+ for(let x=0;x<dw;x++){const f=x/dw,a=calm()||f<.16?0:Math.pow((f-.16)/.84,1.15)*9,p=t*3.4-f*7.5;ph.push([a,p]);g.drawImage(im,x*sw,0,sw,im.naturalHeight,ox+x,M+a*Math.sin(p),1,dh)}
  g.globalCompositeOperation='source-atop';
  for(let x=0;x<dw;x++){const [a,p]=ph[x];if(a<.3)continue;const k=Math.cos(p)*(a/9);g.fillStyle=k>0?`rgba(255,255,255,${(k*.3).toFixed(3)})`:`rgba(30,0,20,${(-k*.24).toFixed(3)})`;g.fillRect(ox+x,0,1,H)}
  g.globalCompositeOperation='source-over'})}
 (function flagLoop(ts){drawFlags(ts/1000);requestAnimationFrame(flagLoop)})(0);
+app.dataset.mode=MODE||'playful';
+
+/* click pop: a quick grow so even a fast tap on a phone shows it */
+const TAPSEL='.jelly,.rbtn,.bbtn,.block,.bigblock,.token,.tab,.viewtog button,.arrowbtn,.parrow,.nav,.say,.say2,.mcard,.sh-go,.sh-sound,.showall,.grown,.explay,.tbubble button,.tbtn,.hpanda,.pandaHome';
+document.addEventListener('pointerdown',e=>{const el=e.target.closest(TAPSEL);if(!el)return;el.classList.add('tapped');clearTimeout(el._tp);el._tp=setTimeout(()=>el.classList.remove('tapped'),230)},true);
 setTheme('ja',false);
+if(!MODE)showSetup();
 setInterval(()=>wxFetch(theme),15*60e3);
 function fitPhone(){const ph=document.querySelector('.phone');if(innerWidth<=760){ph.style.transform='';ph.style.margin='';return}
  const k=Math.min(1,(innerHeight-24)/844);ph.style.transform=`scale(${k})`;ph.style.margin=`${-(844*(1-k))/2}px 0`}
@@ -1267,7 +1378,8 @@ window.Guide={ready:false,
  play(n){if(!actions[n]||n===cur&&n!=='wave')return;const a=actions[n];a.reset();
   if(n==='wave'){a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true}a.fadeIn(.25).play();if(actions[cur]&&cur!==n)actions[cur].fadeOut(.25);cur=n},
  talk(on){const a=actions.speak;if(!a)return;if(on){if(!a.isRunning())a.reset().fadeIn(.1).play()}else a.fadeOut(.2)},
- face(d){faceT=d*0.9}};
+ face(d){faceT=d*0.9},
+ setCalm(on){if(mixer)mixer.timeScale=on?.65:1}};
 const bin=Uint8Array.from(atob(window.RED_PANDA_B64),c=>c.charCodeAt(0)).buffer;
 new GLTFLoader().parse(bin,'',g=>{root=g.scene;pivot.add(root);
  root.traverse(o=>{if(o.isMesh){o.frustumCulled=false}});
@@ -1281,7 +1393,7 @@ new GLTFLoader().parse(bin,'',g=>{root=g.scene;pivot.add(root);
  mixer.addEventListener('finished',e=>{if(e.action===actions.wave)Guide.play('idle')});
  mixer.update(0.4);renderer.render(scene,cam);window.PANDA_IMG=canvas.toDataURL('image/png');
  if(actions.blink){const b=actions.blink;b.setLoop(THREE.LoopOnce,1);b.clampWhenFinished=false;const d=b.getClip().duration;setTimeout(function blink(){b.reset().play();setTimeout(blink,(d+0.9+Math.random()*0.5)*1000)},1200)}
- Guide.ready=true;window.dispatchEvent(new Event('guideready'))},e=>console.error('panda load',e));
+ Guide.ready=true;Guide.setCalm(calm());window.dispatchEvent(new Event('guideready'))},e=>console.error('panda load',e));
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(!canvas.isConnected||!root)return;
  mixer.update(dt);pivot.rotation.y+=(faceT-pivot.rotation.y)*Math.min(1,dt*8);renderer.render(scene,cam)})();
 })();
